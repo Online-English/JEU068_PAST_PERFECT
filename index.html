@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=no">
+    <title>Past Perfect Chronicle Mastery | online-english.be</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#030305">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Had Mastery">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #020204;
+            --surface: #080712;
+            --surface-input: #0e0d1f;
+            --primary: #BF00FF; /* Violet Nébuleuse (Had Core) */
+            --secondary: #FFEA00; /* Ambre Quantique (V3 Align) */
+            --accent: #00E5FF; /* Cyan Temporel */
+            --error: #FF3B30; /* Rouge Paradoxe Critique */
+            --text: #F4F4F6;
+        }
+        
+        body { background-color: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; margin: 0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+        header { width: 100%; padding: 12px; text-align: center; background: var(--surface); border-bottom: 2px solid #1a1a24; display: flex; justify-content: space-around; align-items: center; box-sizing: border-box; }
+        header a { color: var(--primary); text-decoration: none; font-weight: bold; font-family: 'Orbitron'; font-size: 0.85rem; letter-spacing: 1px; text-shadow: 0 0 8px rgba(191, 0, 255, 0.3); }
+        .theme-tag { color: var(--secondary); font-family: 'Orbitron'; font-weight: 700; font-size: 0.8rem; margin-left: 3px; letter-spacing: 0.5px; }
+        
+        .nav-btn { background: none; border: 2px solid #2a2a38; color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: 'Orbitron'; font-size: 0.7rem; font-weight: 700; transition: 0.2s ease; display: inline-flex; align-items: center; justify-content: center; }
+        .nav-btn:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 10px rgba(0, 229, 255, 0.2); }
+        
+        .progress-container { width: 100%; height: 6px; background: #121218; position: relative; }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--secondary), var(--primary)); transition: width 0.4s ease; box-shadow: 0 0 12px var(--primary); }
+        .progress-bar.panic { background: var(--error) !important; box-shadow: 0 0 12px var(--error); animation: pulse 0.4s infinite alternate; }
+        
+        .container { width: 94%; max-width: 520px; background: var(--surface); padding: 20px 24px; border-radius: 24px; margin: 15px 0; box-shadow: 0 15px 50px rgba(0,0,0,0.8); border: 2px solid #1a1a24; position: relative; box-sizing: border-box; }
+        
+        .profile-zone { display: flex; flex-direction: column; background: var(--surface-input); padding: 12px 16px; border-radius: 16px; margin-bottom: 18px; border: 1px solid #222230; gap: 10px; }
+        .xp-display-box { font-weight: bold; font-family: 'Orbitron'; font-size: 0.8rem; text-align: center; width: 100%; letter-spacing: 0.5px; }
+        .profile-row-bottom { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        
+        .avatar-selector { background: #1a1a26; color: white; border: 2px solid #333344; padding: 8px; border-radius: 10px; font-size: 1rem; cursor: pointer; font-family: 'Rajdhani'; outline: none; font-weight: bold; -webkit-appearance: none; }
+        .lvl-tag { background: var(--secondary); color: black; padding: 4px 10px; border-radius: 8px; font-weight: bold; font-family: 'Orbitron'; font-size: 0.75rem; box-shadow: 0 0 8px rgba(255, 234, 0, 0.4); display: inline-block; }
+        .combo-badge { color: gold; font-weight: bold; font-family: 'Orbitron'; font-size: 1.1rem; text-shadow: 0 0 8px rgba(255,215,0,0.4); }
+        
+        select, input { width: 100%; padding: 15px; margin: 10px 0; background: var(--surface-input); border: 2px solid #222230; border-radius: 14px; color: white; font-size: 16px; font-family: 'Rajdhani'; font-weight: 500; box-sizing: border-box; }
+        select:focus, input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 12px rgba(191,0,255,0.15); }
+        
+        .btn-main { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #000; border: none; min-height: 50px; padding: 12px; border-radius: 14px; font-weight: 700; cursor: pointer; width: 100%; font-size: 1.1rem; font-family: 'Orbitron'; margin-top: 10px; transition: 0.1s ease; box-shadow: 0 4px 15px rgba(191, 0, 255, 0.2); }
+        .btn-main:active { transform: scale(0.98); }
+        .btn-share { background: #1a1a26; color: white; border: 2px solid #333344; margin-top: 10px; width: 100%; font-family: 'Orbitron'; font-weight: 700; padding: 14px; border-radius: 12px; cursor: pointer; }
+        .btn-exam { background: none; border: 2px solid var(--secondary); color: var(--secondary); width: 100%; padding: 14px; border-radius: 12px; font-family: 'Orbitron'; font-weight: 700; cursor: pointer; margin-top: 25px; transition: 0.2s; }
+        .btn-exam:hover { background: rgba(255, 234, 0, 0.1); }
+        
+        #feedback { min-height: 85px; margin: 15px 0; display: flex; flex-direction: column; justify-content: center; }
+        .error-highlight { background: rgba(255,59,48,0.06); padding: 14px; border-radius: 12px; border-left: 4px solid var(--error); text-align: left; font-size: 1rem; line-height: 1.4; }
+        .error-highlight del { color: var(--error); text-decoration: line-through; margin-right: 6px; font-weight: bold; }
+        .error-highlight ins { color: var(--primary); text-decoration: none; font-weight: 700; }
+        
+        .timer { font-size: 1.8rem; color: var(--secondary); font-weight: bold; font-family: 'Orbitron'; margin-bottom: 12px; letter-spacing: 1px; }
+        .timer.panic-text { color: var(--error) !important; animation: shake 0.2s infinite; }
+        
+        .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 15px 0; }
+        .options-grid button { background: var(--surface-input); color: white; border: 2px solid #222230; min-height: 48px; padding: 12px 16px; border-radius: 14px; font-size: 16px; cursor: pointer; font-weight: 700; text-align: left; font-family: 'Rajdhani'; width: 100%; box-sizing: border-box; transition: 0.2s; }
+        .options-grid button:hover { border-color: var(--secondary); background: #161622; }
+
+        .hint-word { border-bottom: 2px dashed var(--secondary); cursor: pointer; transition: color 0.2s; padding: 0 2px; }
+        .hint-word:hover { color: var(--primary); }
+        #vocab-hint-bar { min-height: 28px; font-size: 1rem; color: var(--accent); font-weight: 700; font-family: 'Rajdhani'; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .dashboard-section { background: #111114; padding: 15px; border-radius: 16px; margin-top: 20px; text-align: left; border: 1px solid #222230; }
+        .dashboard-section h3 { margin-top: 0; color: #fff; font-size: 0.95rem; text-transform: uppercase; font-family: 'Orbitron'; border-bottom: 1px solid #222230; padding-bottom: 5px; }
+        .badge-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+        .badge-item { background: var(--surface-input); padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; border: 1px solid #222230; color: #555566; font-weight: 700; }
+        .badge-item.unlocked { border-color: var(--primary); color: var(--primary); }
+        .leaderboard-list { margin: 0; padding: 0; list-style: none; }
+        .leaderboard-list li { display: flex; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid #1a1a24; background: var(--surface-input); margin-bottom: 4px; border-radius: 8px; font-size: 0.95rem; }
+
+        .modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(3,3,5,0.96); overflow-y: auto; padding: 15px; box-sizing: border-box; }
+        .modal-content { background: var(--surface); margin: 20px auto; padding: 25px; border: 2px solid var(--primary); border-radius: 20px; max-width: 540px; position: relative; }
+        .close { position: absolute; right: 18px; top: 14px; color: var(--error); font-size: 28px; cursor: pointer; }
+        .rule-card { background: var(--surface-input); padding: 15px; border-radius: 12px; margin-bottom: 14px; border-left: 4px solid var(--secondary); }
+        .stat-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #222230; font-size: 1.05rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="nav-btn" onclick="openModal('rule-modal')"><i class="fas fa-book-open"></i> PROGRAMME</button>
+        <div>
+            <a href="https://online-english.be" target="_blank">ONLINE-ENGLISH.BE</a>
+            <span class="theme-tag">(PAST PERFECT)</span>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <button class="nav-btn" id="audio-toggle-btn" onclick="toggleMute()" title="Couper/Activer le son"><i class="fas fa-volume-up"></i></button>
+            <button class="nav-btn" onclick="openModal('stat-modal')"><i class="fas fa-chart-pie"></i> DIAGNOSTIC</button>
+        </div>
+    </header>
+    <div class="progress-container"><div id="progress" class="progress-bar"></div></div>
+
+    <div class="container" id="main-card">
+        <div class="profile-zone">
+            <div id="player-xp-text" class="xp-display-box">0 / 500 XP</div>
+            
+            <div style="display: flex; gap: 6px; justify-content: center; width: 100%;">
+                <select id="avatar-select" onchange="saveAvatar()" class="avatar-selector" style="flex: 1;" title="Avatar"></select>
+                <select id="theme-select" onchange="saveTheme()" class="avatar-selector" style="flex: 1;" title="Filtre Chronologique"></select>
+            </div>
+            
+            <div class="profile-row-bottom">
+                <div style="display: inline-flex; align-items: center; gap: 6px;">
+                    <span id="player-lvl" class="lvl-tag">LVL 1</span>
+                    <span id="streak-display" style="font-family:'Orbitron'; font-weight:bold; color:var(--accent); font-size:1.1rem;">0 🔥</span>
+                </div>
+                <div id="combo-display" class="combo-badge"></div>
+            </div>
+        </div>
+
+        <select id="mode-select" onchange="resetGame()">
+            <option value="affirmative">Formes Affirmatives</option>
+            <option value="negative">Formes Négatives</option>
+            <option value="interrogative">Formes Interrogatives</option>
+            <option value="short">Réponses brèves</option>
+            <option value="qcm">Mode QCM Mixte</option>
+            <option value="dictation">🎧 Mode Dictée (Log Sync)</option>
+            <option value="daily">📅 Défi du Jour</option>
+            <option value="random">Tout mélangé</option>
+            <option value="revenge">👿 Revenge Mode</option>
+            <option value="duel">⚔️ Défi entre Camarades</option>
+            <option value="lab">🧪 Chronos Assembly Lab (Sandbox)</option>
+        </select>
+
+        <div style="margin: 5px 0;" id="panic-toggle-zone">
+            <label style="color:var(--error); font-size:12px; font-weight:bold; cursor:pointer; user-select:none; display:inline-flex; align-items:center; gap:6px;">
+                <input type="checkbox" id="panic-toggle" onchange="resetGame()" style="width:auto; margin:0;"> 🚨 OVERCLOCK TEMPOREL
+            </label>
+        </div>
+
+        <div id="game-zone">
+            <div id="timer" class="timer">00:00</div>
+            <div style="margin: 15px 0;">
+                <span id="sentence" style="font-size: 1.4rem; font-weight: bold; line-height: 1.4; display: inline-block;"></span>
+                <button id="audio-listen-btn" onclick="listenSentence()" style="background:none; border:none; color:var(--secondary); font-size:1.5rem; cursor:pointer; vertical-align:middle; margin-left:6px;"><i class="fas fa-volume-up"></i></button>
+                
+                <div id="vocab-hint-bar"></div>
+            </div>
+            <div id="interaction-zone"></div>
+            <div id="feedback"></div>
+            <div style="display:flex; justify-content:flex-end; font-size:13px; opacity:0.6; font-weight:bold; font-family:'Orbitron';" id="q-counter-zone">
+                <span>Échos: <b id="current-q">1</b>/10</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="rule-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('rule-modal')">&times;</span>
+            <h2 style="color:var(--primary); font-family:'Orbitron'; margin-top:0; font-size:1.4rem;">PAST PERFECT : SYNTAX RULES</h2>
+            <div class="rule-card"><h3>AFFIRMATIVE</h3><p>Exprime l'antériorité passée. Tous les sujets + <b>had + Participe Passé (V3)</b><br><i>Ex: He had gone before the breach.</i></p></div>
+            <div class="rule-card"><h3>NEGATIVE</h3><p>Tous les sujets + <b>hadn't + Participe Passé (V3)</b><br><i>Ex: I hadn't studied the logs by 2025.</i></p></div>
+            <div class="rule-card"><h3>INTERROGATIVE</h3><p>Inversion directe de l'auxiliaire invariable : <b>Had + sujet + Participe Passé (V3)</b> ?<br><i>Ex: Had they run the diagnostic before?</i></p></div>
+            <div class="rule-card"><h3>SHORT ANSWERS</h3><p>Yes, I <b>had</b>. / No, she <b>hadn't</b>. (<b>N'ajoutez pas la forme V3 ici !</b>)</p></div>
+        </div>
+    </div>
+
+    <div id="stat-modal" class="modal">
+        <div class="modal-content" style="border-color: var(--secondary);">
+            <span class="close" onclick="closeModal('stat-modal')">&times;</span>
+            <h2 style="color:var(--secondary); font-family:'Orbitron'; margin-top:0; font-size:1.4rem;">SPECTRE CHRONOLOGIQUE DE L'ÉLÈVE</h2>
+            
+            <div id="stats-container"></div>
+            
+            <h3 style="color:white; font-family:'Orbitron'; margin-top:20px; font-size:1rem; border-bottom:1px solid #222230; padding-bottom:6px;">🏆 Secteurs Validés (Max 90)</h3>
+            <div id="badges" class="badge-list"></div>
+
+            <h3 style="color:white; font-family:'Orbitron'; margin-top:20px; font-size:1rem; border-bottom:1px solid #222230; padding-bottom:6px;">📊 Index de Vitesse Quantique (Top 10)</h3>
+            <ul id="leaderboard" class="leaderboard-list"></ul>
+            
+            <h3 style="color:white; font-family:'Orbitron'; margin-top:20px; font-size:1rem; border-bottom:1px solid #222230; padding-bottom:6px;">💾 Archivage Sauvegarde Réseau (Cloud)</h3>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button class="nav-btn" style="flex:1; border-color:var(--primary); color:var(--primary);" onclick="exportSave()"><i class="fas fa-file-export"></i> EXPORTER</button>
+                <button class="nav-btn" style="flex:1; border-color:var(--secondary); color:var(--secondary);" onclick="importSave()"><i class="fas fa-file-import"></i> IMPORTER</button>
+            </div>
+
+            <button class="btn-exam" onclick="toggleExamMode()"><i class="fas fa-user-shield"></i> OUVRIR L'ÉVALUATION SÉCURISÉE DES FLUX</button>
+            <button class="btn-exam" style="border-color:var(--error); color:var(--error); margin-top:12px; background:none;" onclick="resetAllStats()"><i class="fas fa-trash-alt"></i> PURGER TOUTES LES SESSIONS DE L'ÉLÈVE</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="relay.js"></script>
+    <script src="script.js"></script>
+    
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('PWA Chronos Tracker Operational !', reg))
+                    .catch(err => console.error('Erreur Service Worker d\'archivage:', err));
+            });
+        }
+    </script>
+</body>
+</html>
